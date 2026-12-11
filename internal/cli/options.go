@@ -403,13 +403,15 @@ func parseFlags(argv []string, opts *Options) ([]string, error) {
 	return nil, nil
 }
 
-// maxInputSize bounds the content of one -i reference file. A
-// larger file would dominate the prompt.
-const maxInputSize = 16 << 10
+// maxInputSize bounds the content of one -i reference file. Larger
+// files would crowd out the context window of typical models, so the
+// bound sits where a real document still fits in a 128k-class window
+// even with several inputs.
+const maxInputSize = 256 << 10
 
 // addInput reads the reference file and records it under the path as
 // given, so the model refers to the file by that name. The content
-// must be valid UTF-8 within 16k.
+// must be valid UTF-8 within 256k.
 func addInput(opts *Options, path string) error {
 	info, err := os.Stat(path)
 	if err != nil {
@@ -422,7 +424,7 @@ func addInput(opts *Options, path string) error {
 		return parseErrf("cannot read %q: it is a directory", path)
 	}
 	if info.Size() > maxInputSize {
-		return parseErrf("cannot read %q: file is larger than 16k", path)
+		return parseErrf("cannot read %q: file is larger than 256k", path)
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {

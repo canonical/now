@@ -201,7 +201,7 @@ does not pre-`Stat` the file (it is being created). Success is silent.
   and the model may refer to the file by that path in the script.
   The files are not arguments - they never reach `"$@"`. The file
   is probed with Stat before being read: missing, a directory, or
-  larger than 16k is an error without reading a byte, and the
+  larger than 256k is an error without reading a byte, and the
   content must be valid UTF-8. In sandbox mode the paths are
   granted readable (like `-c` command paths), since the prompt
   names them as readable paths. `-i` alone does not turn

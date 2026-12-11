@@ -208,13 +208,13 @@ func TestParseInputErrors(t *testing.T) {
 		t.Fatalf("expected non-UTF-8 error, got %v", err)
 	}
 
-	// Content larger than 16k is rejected.
+	// Content larger than 256k is rejected.
 	big := filepath.Join(dir, "big.txt")
-	if err := os.WriteFile(big, make([]byte, 16<<10+1), 0o644); err != nil {
+	if err := os.WriteFile(big, make([]byte, 256<<10+1), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	_, err = cli.Parse([]string{"-i", big, "q"}, strings.NewReader(""))
-	if err == nil || !strings.Contains(err.Error(), "larger than 16k") {
+	if err == nil || !strings.Contains(err.Error(), "larger than 256k") {
 		t.Fatalf("expected oversize error, got %v", err)
 	}
 
